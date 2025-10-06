@@ -1,0 +1,24 @@
+# Makefile para o Jogo de Xadrez
+
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -g
+TARGET = chess
+SOURCES = main.c chess.c
+OBJECTS = $(SOURCES:.c=.o)
+
+$(TARGET): $(OBJECTS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJECTS)
+
+main.o: main.c chess.h
+	$(CC) $(CFLAGS) -c main.c
+
+chess.o: chess.c chess.h
+	$(CC) $(CFLAGS) -c chess.c
+
+clean:
+	rm -f $(OBJECTS) $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+.PHONY: clean run
